@@ -9,9 +9,9 @@
  * and load when someone opens a document.
  */
 
-use Ernestdefoe\Lectern\FileFacts;
-use Ernestdefoe\Lectern\PublishPdfjs;
-use Ernestdefoe\Lectern\UploadTemplateProvider;
+use ErnestDefoe\Lectern\FileFacts;
+use ErnestDefoe\Lectern\PublishPdfjs;
+use ErnestDefoe\Lectern\UploadTemplateProvider;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;

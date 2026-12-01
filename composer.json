@@ -42,12 +42,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Lectern\\": "src/"
-        }
+            "ErnestDefoe\\Lectern\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Lectern\\Tests\\": "tests/"
+            "ErnestDefoe\\Lectern\\Tests\\": "tests/"
         }
     },
     "extra": {

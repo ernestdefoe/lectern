@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Lectern;
+namespace ErnestDefoe\Lectern;
 
 use Flarum\Extension\ExtensionManager;
 use Illuminate\Contracts\Filesystem\Factory;

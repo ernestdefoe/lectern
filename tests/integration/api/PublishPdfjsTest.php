@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Lectern\Tests\integration\api;
+namespace ErnestDefoe\Lectern\Tests\integration\api;
 
 use Flarum\Foundation\Event\ClearingCache;
 use Flarum\Testing\integration\TestCase;

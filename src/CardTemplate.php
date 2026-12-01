@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Lectern;
+namespace ErnestDefoe\Lectern;
 
 use FoF\Upload\File;
 use FoF\Upload\Templates\AbstractTextFormatterTemplate;

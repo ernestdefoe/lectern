@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Lectern\Tests\integration\api;
+namespace ErnestDefoe\Lectern\Tests\integration\api;
 
-use Ernestdefoe\Lectern\FileFacts;
+use ErnestDefoe\Lectern\FileFacts;
 use Flarum\Testing\integration\TestCase;
 use Laminas\Diactoros\Stream;
 use Laminas\Diactoros\UploadedFile;

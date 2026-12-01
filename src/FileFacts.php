@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Lectern;
+namespace ErnestDefoe\Lectern;
 
 use FoF\Upload\Events\File\WillBeUploaded;
 use FoF\Upload\File;
