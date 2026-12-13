@@ -35,9 +35,11 @@ The viewers load **only when someone opens a file**: pdf.js (Mozilla) for PDFs, 
 
 ```sh
 composer require ernestdefoe/lectern
-php flarum migrate
+php flarum extension:enable ernestdefoe-lectern
 php flarum cache:clear
 ```
+
+Enabling runs its migrations; you can also enable it in the admin panel instead of with the command.
 
 ## Updating
 
