@@ -46,6 +46,10 @@ html.Lectern-open { overflow: hidden; }
   flex: 1 1 auto; min-width: 0; overflow: auto; overscroll-behavior: contain; outline: none;
   touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch;
 }
+/* A document is laid out the way it was written, whatever the forum's direction: the page and sheet scrollers
+   stay left to right, which also keeps the zoom and pinch scroll math (scrollLeft) the same on an RTL forum. */
+.Lectern-scroll, .Lectern-docBody { direction: ltr; }
+html[dir="rtl"] .Lectern-state { direction: rtl; }
 .Lectern-scroll:focus-visible { box-shadow: inset 0 0 0 2px var(--primary-color); }
 .Lectern-pages { display: flex; flex-direction: column; align-items: center; gap: ${12}px; padding: 12px; width: max-content; min-width: 100%; box-sizing: border-box; }
 .Lectern-page {
@@ -56,13 +60,13 @@ html.Lectern-open { overflow: hidden; }
 
 .Lectern-state { display: flex; align-items: center; justify-content: center; min-height: 100%; padding: 24px; text-align: center; color: var(--text-color); }
 .Lectern-state p { margin: 0; }
-.Lectern-state .Button { margin-left: 8px; }
+.Lectern-state .Button { margin-inline-start: 8px; }
 
 .Lectern-docBody { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; outline: none; }
 .Lectern-docBody--word { overflow: hidden; display: flex; }
 .Lectern-frame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; display: block; background: var(--control-bg); }
 .Lectern-docBody .Lectern-state { position: absolute; inset: 0; }
-.Lectern-docIcon { font-size: 18px; color: var(--muted-color); padding: 0 4px 0 6px; }
+.Lectern-docIcon { font-size: 18px; color: var(--muted-color); padding-block: 0; padding-inline: 6px 4px; }
 .Lectern-sheetHolder { display: inline-block; min-width: 100%; background: var(--body-bg); }
 .Lectern-sheet { border-collapse: collapse; font-size: 13px; color: var(--text-color); background: var(--body-bg); }
 .Lectern-sheet th, .Lectern-sheet td { border: 1px solid var(--control-bg); padding: 3px 8px; white-space: pre; max-width: 420px; overflow: hidden; text-overflow: ellipsis; vertical-align: top; text-align: left; }
@@ -78,7 +82,7 @@ html.Lectern-open { overflow: hidden; }
 @media print { .Lectern-print .Lectern-sheet { font-size: 10px; } .Lectern-print .Lectern-sheet th, .Lectern-print .Lectern-sheet td { max-width: none; position: static; } }
 .Lectern-thumbs {
   flex: 0 0 140px; overflow-y: auto; overscroll-behavior: contain; padding: 10px; background: var(--body-bg);
-  border-right: 1px solid var(--control-bg); display: flex; flex-direction: column; gap: 10px;
+  border-inline-end: 1px solid var(--control-bg); display: flex; flex-direction: column; gap: 10px;
 }
 .Lectern-thumb {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border: 2px solid transparent;
@@ -100,12 +104,13 @@ html.Lectern-open { overflow: hidden; }
 html:not(#x-hi) .Lectern-trouble a { color: var(--text-color); font-weight: 600; text-decoration: underline; }
 
 @media (max-width: 719px) {
-  .Lectern-thumbs { position: absolute; inset: 0 auto 0 0; z-index: 2; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3); }
+  .Lectern-thumbs { position: absolute; inset-block: 0; inset-inline: 0 auto; z-index: 2; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3); }
+  .Lectern-thumbs:dir(rtl) { box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3); }
   .Lectern-zoom, .Lectern .Lectern-button.Lectern-fit, .Lectern .Lectern-button.Lectern-fullscreen, .Lectern .Lectern-button.Lectern-close--wide { display: none; }
-  .Lectern .Lectern-button.Lectern-close--narrow { display: inline-flex; margin-left: auto; }
+  .Lectern .Lectern-button.Lectern-close--narrow { display: inline-flex; margin-inline-start: auto; }
   .Lectern-toolbar { gap: 2px 4px; padding: 4px; justify-content: flex-start; }
   .Lectern-group:first-child { flex-basis: 100%; }
-  .Lectern-group:last-child { margin-left: auto; }
+  .Lectern-group:last-child { margin-inline-start: auto; }
 }
 
 .Lectern-links { position: absolute; inset: 0; z-index: 1; pointer-events: none; }

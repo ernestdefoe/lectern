@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import Component from 'flarum/common/Component';
 import Icon from 'flarum/common/components/Icon';
+import { arrowStep } from '../../common/kit/rtl';
 import { fetchFile } from './pdfjs';
 
 const t = (key, params) => app.translator.trans('ernestdefoe-lectern.forum.' + key, params, true);
@@ -476,9 +477,10 @@ export default class DocViewer extends Component {
                 tabindex={i === this.sheet ? '0' : '-1'}
                 onclick={() => this.showSheet(i)}
                 onkeydown={(e) => {
-                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                  const step = arrowStep(e.key, e.currentTarget);
+                  if (step) {
                     e.preventDefault();
-                    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + this.sheets.length) % this.sheets.length;
+                    const next = (i + step + this.sheets.length) % this.sheets.length;
                     this.showSheet(next);
                     requestAnimationFrame(() => this.element.querySelectorAll('.Lectern-tab')[next]?.focus());
                   }

@@ -1,6 +1,7 @@
 import app from 'flarum/forum/app';
 import Component from 'flarum/common/Component';
 import Icon from 'flarum/common/components/Icon';
+import { arrowStep, swipeStep } from '../../common/kit/rtl';
 import { loadPdfjs, fetchFile, openDocument } from './pdfjs';
 import { renderLinks } from './links';
 import { sample, hasInk, looksBroken, textBoxes, paintsSomething } from './health';
@@ -493,7 +494,7 @@ export default class Viewer extends Component {
     const dy = e.changedTouches[0].clientY - s.y;
     const fits = this.scroller.scrollWidth <= this.scroller.clientWidth + 1;
     if (fits && Date.now() - s.time < 600 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) {
-      this.goTo(this.page + (dx < 0 ? 1 : -1));
+      this.goTo(this.page + swipeStep(dx));
     }
   }
 
@@ -718,8 +719,10 @@ export default class Viewer extends Component {
     }
 
     let handled = true;
-    if (e.key === 'PageDown' || e.key === 'ArrowRight') this.goTo(this.page + 1);
-    else if (e.key === 'PageUp' || e.key === 'ArrowLeft') this.goTo(this.page - 1);
+    // ArrowLeft is the next page on a right-to-left forum.
+    const step = arrowStep(e.key);
+    if (e.key === 'PageDown' || step === 1) this.goTo(this.page + 1);
+    else if (e.key === 'PageUp' || step === -1) this.goTo(this.page - 1);
     else if (e.key === 'Home') this.goTo(1);
     else if (e.key === 'End') this.goTo(this.numPages);
     else if (e.key === '+' || e.key === '=') this.zoomBy(1.25);
